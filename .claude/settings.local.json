@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(open -a \"Google Chrome\" \"http://localhost:3000\")",
+      "Bash(screencapture -x /tmp/sp_home.png)",
+      "Bash(python3 -)"
+    ]
+  }
+}
