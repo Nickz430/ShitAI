@@ -127,7 +127,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ data }, { status: 201 });
+  return NextResponse.json(data, { status: 201 });
 }
 
 // PATCH /api/rules
@@ -164,7 +164,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ data });
+  return NextResponse.json(data);
 }
 
 // DELETE /api/rules?id=xxx&scope=global&org_id=xxx

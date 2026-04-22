@@ -133,7 +133,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: fetchError.message }, { status: 500 });
   }
 
-  return NextResponse.json({ data: result }, { status: 201 });
+  return NextResponse.json(result, { status: 201 });
 }
 
 // PATCH /api/shifts
@@ -216,7 +216,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: fetchError.message }, { status: 500 });
   }
 
-  return NextResponse.json({ data: result });
+  return NextResponse.json(result);
 }
 
 // DELETE /api/shifts?id=xxx&org_id=xxx

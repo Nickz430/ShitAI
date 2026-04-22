@@ -37,6 +37,16 @@ export async function POST(request: NextRequest) {
 
   // Bulk insert assignments if schedule completed
   if (status === "completed" && assignments.length > 0) {
+    const { error: deleteExistingError } = await supabase
+      .from("schedule_assignments")
+      .delete()
+      .eq("run_id", run_id);
+
+    if (deleteExistingError) {
+      console.error("Failed to clear existing assignments:", deleteExistingError);
+      return NextResponse.json({ error: deleteExistingError.message }, { status: 500 });
+    }
+
     const rows = assignments.map((a: {
       employee_id: string;
       shift_template_id: string;

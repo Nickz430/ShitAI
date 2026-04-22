@@ -18,7 +18,7 @@ export type RuleType =
   | "max_shifts_week" | "max_shifts_month" | "min_shifts_month"
   | "min_rest_hours" | "max_consecutive_days"
   | "min_coverage" | "max_coverage"
-  | "no_night_shifts" | "only_morning" | "only_evening"
+  | "no_night_shifts" | "only_morning" | "only_evening" | "only_night"
   | "weekend_off" | "weekday_only"
   | "required_qualification" | "max_night_shifts_month"
   | "custom";
@@ -338,6 +338,9 @@ export interface ParsedRule {
   description: string;
   parameters: RuleParameters;
   target_id?: string;
+  target_hint?: string | null;
+  supported_by_solver?: boolean;
+  requires_manual_review?: boolean;
   confidence: number;
 }
 

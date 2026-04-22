@@ -7,6 +7,7 @@ class StaffingRequirement(BaseModel):
     role_category_id: str
     min_count: int
     max_count: Optional[int] = None
+    required_qualifications: list[str] = []
 
 
 class ShiftTemplate(BaseModel):
@@ -31,9 +32,11 @@ class Employee(BaseModel):
 
 class Rule(BaseModel):
     id: str
+    name: str = ""
     rule_type: str
     constraint_type: str   # "hard" | "soft"
     parameters: dict = {}
+    description: Optional[str] = None
     employee_id: Optional[str] = None
     role_category_id: Optional[str] = None
 
@@ -84,6 +87,15 @@ class RuleViolation(BaseModel):
     severity: str = "warning"
 
 
+class CoverageSummary(BaseModel):
+    date: str
+    shift_template_id: str
+    shift_name: str
+    required: dict[str, int] = {}
+    assigned: dict[str, int] = {}
+    met: bool = True
+
+
 class FairnessMetrics(BaseModel):
     total_hours: dict[str, float] = {}
     total_shifts: dict[str, int] = {}
@@ -96,6 +108,7 @@ class FairnessMetrics(BaseModel):
 class ResultSummary(BaseModel):
     total_assignments: int
     total_hours: float
+    coverage_summary: list[CoverageSummary] = []
     fairness_metrics: FairnessMetrics
     rule_violations: list[RuleViolation] = []
     warnings: list[str] = []
